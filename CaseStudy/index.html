@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Study: Apple iPhone Feature Panel | Microinteractions</title>
+  <meta name="description" content="Case study: redesigning the microinteractions in Apple's iPhone &ldquo;Take a closer look&rdquo; panel, the final step of a three-part microinteraction series.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== sticky section nav ===== -->
+  <nav class="topnav" aria-label="Case study sections">
+    <div class="topnav-inner">
+      <a class="topnav-brand" href="#top">Case Study</a>
+      <ul class="topnav-links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#context">Context &amp; Challenge</a></li>
+        <li><a href="#process">Process &amp; Insight</a></li>
+        <li><a href="#solution">Solution</a></li>
+        <li><a href="#results">Results</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero" id="top">
+    <div class="wrap">
+      <p class="kicker">Case Study &middot; Microinteractions</p>
+      <h1>Helping iPhone shoppers see every new feature</h1>
+      <p class="hero-sub">A redesign of the microinteractions in Apple&rsquo;s iPhone 18 Pro &ldquo;Take a closer look&rdquo; panel: autoplay, a progress counter, closable cards and a panel that remembers where the shopper left off.</p>
+    </div>
+    <div class="wrap wrap--wide">
+      <figure class="hero-media">
+        <img src="images/final-autoplay.png" alt="The redesigned iPhone feature panel: the Colors card is open with color dots and a progress bar, the other feature pills are listed below, and a burgundy phone is shown on the right." width="1904" height="1162">
+      </figure>
+      <dl class="meta">
+        <div><dt>Client</dt><dd>Apple iPhone product page (concept redesign)</dd></div>
+        <div><dt>Role</dt><dd>Solo project: research, UX, visual design and front-end development</dd></div>
+        <div><dt>Timeline</dt><dd>Sep 30 &ndash; Nov 20, 2026 &middot; 3 phases</dd></div>
+        <div><dt>Tools</dt><dd>HTML, CSS, JavaScript, Figma, GitHub, Vercel</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== OVERVIEW ===== -->
+    <section class="section" id="overview">
+      <div class="wrap">
+        <p class="eyebrow">01 &middot; Overview</p>
+        <h2>Seven features, zero clicks</h2>
+        <p class="lead">Apple&rsquo;s iPhone page uses a &ldquo;Take a closer look&rdquo; panel to explain what&rsquo;s new. Shoppers have to click each of the seven features one at a time, there&rsquo;s no sign of how many are left, an open card can&rsquo;t be closed, and nothing happens until the shopper acts.</p>
+        <p>This project redesigned the panel&rsquo;s microinteractions so shoppers can see every feature without clicking, always know where they are, and pick up where they left off. Autoplay steps through each feature with a progress bar, a &ldquo;2 of 7&rdquo; counter shows position, the + on every open card turns into a &times; so it can be closed, a Play/Pause button keeps the shopper in control, and closing the panel remembers the last feature and color. It was the final step of a three-part series that first refined Duolingo&rsquo;s lesson button and Nike&rsquo;s &ldquo;Add to Bag&rdquo; flow, and every lesson from those phases fed into this one.</p>
+
+        <ul class="stats">
+          <li><strong>7 &rarr; 0</strong><span>clicks needed to see every feature</span></li>
+          <li><strong>6</strong><span>connected objects sharing one state</span></li>
+          <li><strong>5</strong><span>rounds of instructor critique applied across the series</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== CONTEXT & CHALLENGE ===== -->
+    <section class="section section--soft" id="context">
+      <div class="wrap">
+        <p class="eyebrow">02 &middot; Context &amp; Challenge</p>
+        <h2>Small details, real friction</h2>
+
+        <h3>Background</h3>
+        <p>The project was built for IDM241 Microinteractions, a course about the small, single-task moments that make an interface feel clear or confusing. It ran in three phases of increasing complexity. Each phase had two parts: a <em>description</em> page that planned the interaction, then a working <em>build</em>. Every interaction was planned with Dan Saffer&rsquo;s four parts of a microinteraction: triggers, rules, feedback, and loops &amp; modes.</p>
+
+        <div class="table-wrap">
+          <table class="timeline">
+            <thead><tr><th>Phase</th><th>Interface</th><th>Complexity</th><th>Dates</th></tr></thead>
+            <tbody>
+              <tr><td>Alpha</td><td>Duolingo lesson button</td><td>Simple: 1 object</td><td>Sep 30 &ndash; Oct 20</td></tr>
+              <tr><td>Beta</td><td>Nike &ldquo;Add to Bag&rdquo;</td><td>Medium: 3 related objects</td><td>Oct 21 &ndash; Nov 11</td></tr>
+              <tr><td>Final</td><td>Apple iPhone feature panel</td><td>Complex: 6 related objects</td><td>Nov 4 &ndash; Nov 17</td></tr>
+              <tr><td>Case study</td><td>This page</td><td>&mdash;</td><td>Nov 17 &ndash; Nov 20</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small">Solo project. No budget: built with free tools and hosted on Vercel from a GitHub repository.</p>
+
+        <h3>The problem</h3>
+        <p>Recording Apple&rsquo;s panel and stepping through it showed four points of friction:</p>
+        <ul class="checklist checklist--x">
+          <li><strong>Seven clicks to see everything.</strong> Features only change when the shopper clicks, so seeing all of them takes seven separate clicks.</li>
+          <li><strong>No sense of progress.</strong> Nothing shows how many features there are or which one is open.</li>
+          <li><strong>No way out of a card.</strong> Once a card opens its + disappears, so there&rsquo;s no clear way to close it and see the full phone.</li>
+          <li><strong>No memory.</strong> Leaving the panel means starting over.</li>
+        </ul>
+
+        <h3>Goals &amp; objectives</h3>
+        <p>Success was defined by what a shopper can do, plus the course requirements:</p>
+        <ol class="goals">
+          <li>See all seven features without clicking anything.</li>
+          <li>Always know which feature is open and how many are left.</li>
+          <li>Close any open card.</li>
+          <li>Stay in control of the motion: pause it, or take over at any time.</li>
+          <li>Return to the last feature and color after closing the panel or refreshing the page.</li>
+          <li>Work on both desktop and phone screens.</li>
+          <li>Meet the brief: at least 3 objects, at least 5 rules, a real loop and modes, centered at the top of the page, with a link to the original site.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== PROCESS & INSIGHT ===== -->
+    <section class="section" id="process">
+      <div class="wrap">
+        <p class="eyebrow">03 &middot; Process &amp; Insight</p>
+        <h2>Three phases, one method</h2>
+        <p class="lead">The final panel came out of seven weeks of planning, building and critique. Each phase used the same steps, and each round of feedback changed how the next interaction was designed.</p>
+        <p class="small">All research, writing, design and code were done by one person. Instructor critique after each description and build stood in for client feedback.</p>
+      </div>
+
+      <!-- step: lessons from alpha and beta -->
+      <div class="step">
+        <div class="wrap">
+          <p class="step-num">Step 1</p>
+          <h3>Learning from the Alpha and Beta phases</h3>
+        </div>
+        <div class="wrap wrap--wide">
+          <div class="phase-grid">
+            <article class="phase">
+              <figure class="zoomable"><img src="images/alpha-prototype.svg" alt="Alpha prototype: the Duolingo lesson button shown idle, hovered, pressed, and with its popover open." loading="lazy"></figure>
+              <h4>Alpha &middot; Duolingo lesson button</h4>
+              <ul>
+                <li>The first description was marked incomplete: it skipped a required section and used empty boxes, which the brief counts as placeholder images. <strong>Insight:</strong> follow the brief&rsquo;s structure exactly.</li>
+                <li>The content was too wordy. <strong>Insight:</strong> short bullets, no repeated information.</li>
+                <li>&ldquo;Rules don&rsquo;t describe all the functionality coded&rdquo; and &ldquo;Feedback should match Rules.&rdquo; <strong>Insight:</strong> Rules list everything the code does; Feedback is Rules minus what the user can&rsquo;t see, hear or feel.</li>
+              </ul>
+            </article>
+            <article class="phase">
+              <figure class="zoomable"><img src="images/beta-added.png" alt="Beta build: the Nike product panel after adding a shoe, showing a check mark on the Add to Bag button, the bag count at 1 and the View Bag link." loading="lazy"></figure>
+              <h4>Beta &middot; Nike &ldquo;Add to Bag&rdquo;</h4>
+              <ul>
+                <li>Critique asked for consistent object names, sub-bullets, and the word &ldquo;fades&rdquo; for every transition. <strong>Insight:</strong> name things once and use that name everywhere.</li>
+                <li>Database saves belong in Rules only, and a loop means something that repeats endlessly, not a 3-time shake.</li>
+                <li>In the build, the bag number was clipped by the icon outline and the &ldquo;View Bag&rdquo; link disappeared too soon. <strong>Insight:</strong> controls a user may need shouldn&rsquo;t vanish.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="callout">
+            <p><strong>Carried into the Final:</strong> autoplay is a true endless loop; database saves appear only in Rules; every open card keeps a visible &times;; and nothing the shopper needs ever disappears.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- step: research -->
+      <div class="step">
+        <div class="wrap">
+          <p class="step-num">Step 2</p>
+          <h3>Research: studying the original frame by frame</h3>
+          <p>Each phase started with a screen recording of the real interaction, broken into still frames to see exactly what changes and when. The recordings corrected assumptions more than once. Nike&rsquo;s recording showed that its error message sits <em>under</em> the size grid, and that hovered and selected sizes look identical; the second point became the main argument for that redesign. Apple&rsquo;s recording showed the seven-click problem, the missing counter and the disappearing +.</p>
+        </div>
+      </div>
+
+      <!-- step: personas -->
+      <div class="step">
+        <div class="wrap">
+          <p class="step-num">Step 3</p>
+          <h3>Target audience &amp; user personas</h3>
+          <p>One proto-persona was written for each phase to keep the design focused on a real need. They&rsquo;re based on assumptions about each site&rsquo;s users, not on interviews. Priya, the Final persona, wants a fast overview of what&rsquo;s new, skims rather than reads, and gets interrupted often, which is why the panel remembers where she left off.</p>
+        </div>
+        <div class="wrap wrap--wide">
+          <figure class="zoomable feature-fig"><img src="images/final-persona.svg" alt="User persona for Priya Patel, 34, marketing manager upgrading her phone, with bio, goals, frustrations and how the microinteraction helps." loading="lazy"><figcaption>Final persona: Priya Patel.</figcaption></figure>
+          <div class="thumb-grid">
+            <figure class="zoomable"><img src="images/alpha-persona.svg" alt="Alpha persona: Maya Chen, college student learning Spanish." loading="lazy"><figcaption>Alpha: Maya Chen</figcaption></figure>
+            <figure class="zoomable"><img src="images/beta-persona.svg" alt="Beta persona: Marcus Reed, online sneaker shopper." loading="lazy"><figcaption>Beta: Marcus Reed</figcaption></figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- step: journeys -->
+      <div class="step">
+        <div class="wrap">
+          <p class="step-num">Step 4</p>
+          <h3>User journeys</h3>
+          <p>Journey maps followed each persona through the interaction, comparing the pain points on the original site with the opportunities in the redesign. For Priya, feeling drops at &ldquo;Explore features&rdquo; (seven clicks, no count) and &ldquo;Leave &amp; return&rdquo; (starting over). Those two dips became autoplay with a counter, and the saved feature and color.</p>
+        </div>
+        <div class="wrap wrap--wide">
+          <figure class="zoomable feature-fig"><img src="images/final-journey.svg" alt="User journey for Priya across five stages: open panel, explore features, focus on one, compare colors, leave and return, with an emotion curve comparing the original and improved panel." loading="lazy"><figcaption>Final journey: the red line is the original panel, the blue line is the redesign.</figcaption></figure>
+          <div class="thumb-grid">
+            <figure class="zoomable"><img src="images/alpha-journey.svg" alt="Alpha user journey for starting a Duolingo lesson." loading="lazy"><figcaption>Alpha journey</figcaption></figure>
+            <figure class="zoomable"><img src="images/beta-journey.svg" alt="Beta user journey for adding shoes to the bag on Nike." loading="lazy"><figcaption>Beta journey</figcaption></figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- step: wireframes -->
+      <div class="step">
+        <div class="wrap">
+          <p class="step-num">Step 5</p>
+          <h3>Wireframes</h3>
+          <p>Low-fidelity wireframes set the layout before any visual design: the working interaction centered at the top, the link to the original under it, then Triggers, Rules, Feedback and Loops &amp; Modes. On phones the Final panel stacks the image above the feature pills, so the picture is seen first.</p>
+        </div>
+        <div class="wrap wrap--wide">
+          <figure class="zoomable feature-fig"><img src="images/final-wireframe.svg" alt="Final wireframe showing desktop and mobile layouts of the feature panel page with numbered notes." loading="lazy"><figcaption>Final wireframe, desktop and mobile.</figcaption></figure>
+          <div class="thumb-grid">
+            <figure class="zoomable"><img src="images/alpha-wireframe.svg" alt="Alpha wireframe for the Duolingo lesson button page." loading="lazy"><figcaption>Alpha wireframe</figcaption></figure>
+            <figure class="zoomable"><img src="images/beta-wireframe.svg" alt="Beta wireframe for the Nike Add to Bag page." loading="lazy"><figcaption>Beta wireframe</figcaption></figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- step: style guide -->
+      <div class="step">
+        <div class="wrap">
+          <p class="step-num">Step 6</p>
+          <h3>Style guides</h3>
+          <p>Each phase borrowed the visual language of its brand so the improvement would feel native, not bolted on: Duolingo&rsquo;s chunky green and blue buttons, Nike&rsquo;s black-and-white minimalism, and Apple&rsquo;s dark panel with soft gray pills. The style guides also recorded every motion timing, because in a microinteraction the timing <em>is</em> the design. In the Final, pills fade in 0.2 seconds, cards grow in 0.4 seconds, and the autoplay bar fills over 5 seconds.</p>
+        </div>
+        <div class="wrap wrap--wide">
+          <figure class="zoomable feature-fig"><img src="images/final-styleguide.svg" alt="Final style guide with colors, typography, components in each state, motion timings, and shape and spacing." loading="lazy"><figcaption>Final style guide.</figcaption></figure>
+          <div class="thumb-grid">
+            <figure class="zoomable"><img src="images/alpha-styleguide.svg" alt="Alpha style guide for the Duolingo button." loading="lazy"><figcaption>Alpha style guide</figcaption></figure>
+            <figure class="zoomable"><img src="images/beta-styleguide.svg" alt="Beta style guide for the Nike Add to Bag flow." loading="lazy"><figcaption>Beta style guide</figcaption></figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- step: prototypes -->
+      <div class="step">
+        <div class="wrap">
+          <p class="step-num">Step 7</p>
+          <h3>Prototypes</h3>
+          <p>High-fidelity prototypes showed each state with the cursor visible, connected by the trigger that leads to the next one. Mapping states this way surfaced the questions the code would have to answer. What happens to autoplay when a shopper clicks a color? What does the down arrow do when no card is open?</p>
+        </div>
+        <div class="wrap wrap--wide">
+          <figure class="zoomable feature-fig"><img src="images/final-prototype.svg" alt="Final prototype: five states of the feature panel connected by arrows labeled hover on, click a pill, click a color dot and click close." loading="lazy"><figcaption>Final prototype: autoplay &rarr; hover &rarr; card open &rarr; color change &rarr; panel closed.</figcaption></figure>
+          <div class="thumb-grid">
+            <figure class="zoomable"><img src="images/alpha-prototype.svg" alt="Alpha prototype states for the Duolingo lesson button." loading="lazy"><figcaption>Alpha prototype</figcaption></figure>
+            <figure class="zoomable"><img src="images/beta-prototype.svg" alt="Beta prototype states for the Nike Add to Bag flow." loading="lazy"><figcaption>Beta prototype</figcaption></figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- step: code -->
+      <div class="step">
+        <div class="wrap">
+          <p class="step-num">Step 8</p>
+          <h3>Code &amp; development</h3>
+          <p>The panel is plain HTML, CSS and JavaScript with no libraries, so every timing in the Rules maps directly to one line of code.</p>
+          <ul class="checklist">
+            <li><strong>CSS handles the look of each state:</strong> hover fades, the + rotating 45&deg; into &times;, and the image fading and zooming from 105% to 100%.</li>
+            <li><strong>JavaScript holds one shared state</strong> (which card is open, whether autoplay is on, and the progress) that every object reads from. That&rsquo;s what keeps the pills, arrows, counter and image in sync.</li>
+            <li><strong>The pill-to-card growth</strong> measures each element before and after the change, then animates between the two sizes over 0.4 seconds.</li>
+            <li><strong>The autoplay loop</strong> runs on <code>requestAnimationFrame</code>, so pausing freezes the progress bar exactly where it is.</li>
+            <li><strong>Browser storage stands in for a database,</strong> saving the open feature and chosen color so they survive closing the panel and refreshing the page.</li>
+          </ul>
+          <pre class="code"><code><span class="c">// progress bar loop: fills over 5 seconds, then the next feature opens</span>
+if (playing &amp;&amp; openIndex !== null) {
+  progress += dt / AUTOPLAY_MS;
+  if (progress &gt;= 1) {
+    <span class="c">// after the last feature, go back to the first</span>
+    openFeature((openIndex + 1) % features.length);
+    progress = 0;
+  }
+}</code></pre>
+        </div>
+      </div>
+
+      <!-- step: testing -->
+      <div class="step">
+        <div class="wrap">
+          <p class="step-num">Step 9</p>
+          <h3>Testing notes</h3>
+          <p>Every build was tested by scripting real clicks and hovers in a browser, at desktop width and at a 390-pixel phone width, then checking each result against the written Rules. Testing caught problems that weren&rsquo;t visible by just looking at the page:</p>
+          <div class="table-wrap">
+            <table class="testing">
+              <thead><tr><th>Found</th><th>Fix</th></tr></thead>
+              <tbody>
+                <tr><td>Final: the &times; on an open card couldn&rsquo;t be clicked, because the description text sat on top of it.</td><td>Raised the &times; above the text so it stays clickable.</td></tr>
+                <tr><td>Final: the page jumped up and down as cards opened and closed.</td><td>Gave the panel a fixed minimum height that fits the largest card.</td></tr>
+                <tr><td>Final: after Close, the panel stayed visible behind &ldquo;Take a closer look&rdquo;.</td><td>Made sure a hidden panel is always fully hidden.</td></tr>
+                <tr><td>Final: the arrows had to be dead at the first and last feature.</td><td>Confirmed they fade to 30% and ignore clicks there.</td></tr>
+                <tr><td>Beta: the bag number was clipped by the icon outline (instructor note).</td><td>Centered the number and enlarged the icon; checked at 1 and at 12.</td></tr>
+                <tr><td>Beta: the &ldquo;View Bag&rdquo; link vanished after 2 seconds (instructor note).</td><td>The link now fades in and stays until the page is refreshed.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SOLUTION ===== -->
+    <section class="section section--dark" id="solution">
+      <div class="wrap">
+        <p class="eyebrow">04 &middot; The Solution</p>
+        <h2>A panel that guides, then gets out of the way</h2>
+        <p class="lead">The redesigned panel plays through every feature on its own, shows the shopper exactly where they are, and hands over control the moment they reach for it.</p>
+        <p class="links">
+          <a class="btn" href="../final/build/" target="_blank" rel="noopener">View the live build</a>
+          <a class="btn btn--ghost" href="../final/description/" target="_blank" rel="noopener">Read the description</a>
+          <a class="btn btn--ghost" href="https://www.apple.com/iphone-18-pro/" target="_blank" rel="noopener">Compare with Apple&rsquo;s original</a>
+        </p>
+      </div>
+      <div class="wrap wrap--wide">
+        <figure class="video">
+          <video src="images/final-demo.mp4" poster="images/final-demo-poster.jpg" controls muted playsinline loop preload="metadata" aria-label="Screen recording of the redesigned panel: autoplay advancing, a feature opened by click, the down arrow, color dots, pause, close and reopen."></video>
+          <figcaption>The full interaction: autoplay, opening a feature, the arrows, color dots, Pause, Close and &ldquo;Take a closer look&rdquo;.</figcaption>
+        </figure>
+      </div>
+
+      <div class="wrap wrap--wide">
+        <div class="features">
+          <article class="feature">
+            <figure class="zoomable"><img src="images/final-autoplay.png" alt="Colors card open with the progress bar halfway full and the counter reading 1 of 7." loading="lazy"></figure>
+            <div>
+              <h3>Autoplay with a progress bar</h3>
+              <p>A thin white bar fills along the open card over 5 seconds, then the next feature opens. After the seventh it returns to the first and keeps looping. Shoppers who just want the highlights don&rsquo;t have to click at all.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <figure class="zoomable"><img src="images/final-card-open.png" alt="Durability card open with an x in the corner, a shield drawing on the right and the counter reading 5 of 7." loading="lazy"></figure>
+            <div>
+              <h3>Pills that grow into cards, and close again</h3>
+              <p>Clicking a pill grows it into a card over 0.4 seconds while the previous card shrinks back. Its + rotates into a &times; and the text fades in once the card has finished growing. The image fades and zooms to match, and the &ldquo;5 of 7&rdquo; counter updates. Clicking the &times; closes the card to show the whole phone.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <figure class="zoomable"><img src="images/final-colors.png" alt="Colors card with the silver dot selected and the phone shown in silver." loading="lazy"></figure>
+            <div>
+              <h3>Colors mode</h3>
+              <p>Color dots appear only in the Colors card. Choosing one moves the white ring, fades the phone to that finish over 0.4 seconds, updates &ldquo;Shown in Silver&rdquo;, and saves the choice.</p>
+            </div>
+          </article>
+          <article class="feature">
+            <figure class="zoomable"><img src="images/final-closed.png" alt="After closing, the blue Take a closer look button sits where the panel was." loading="lazy"></figure>
+            <div>
+              <h3>Close, and come back where you left off</h3>
+              <p>Close fades the panel out to 95%, and a blue &ldquo;Take a closer look&rdquo; button takes its place. Reopening loads the last feature and color, then restarts autoplay, so interrupted shoppers never start over.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <h3>UX decisions</h3>
+        <ul class="checklist checklist--light">
+          <li><strong>The shopper always wins.</strong> Clicking a pill, an arrow or a color dot switches straight to manual mode, so autoplay never yanks a card away mid-read. Pause freezes the bar in place, and Play continues from the same spot.</li>
+          <li><strong>One idea per control.</strong> Arrows step through features, the counter shows position, Play/Pause controls motion, and &times; closes. No control does double duty.</li>
+          <li><strong>Edges are visible.</strong> At the first and last feature the matching arrow fades to 30%, shows no glove cursor and ignores clicks, so the shopper can see they&rsquo;ve reached the end.</li>
+          <li><strong>Content stays short.</strong> Each card is one bold title and one sentence, sized for the skimming that Priya&rsquo;s persona describes.</li>
+          <li><strong>Drawn images, not product photos.</strong> Every feature image is drawn in code. That keeps the concept clear of Apple&rsquo;s copyrighted photography and keeps it fast to load.</li>
+        </ul>
+      </div>
+
+      <div class="wrap wrap--wide">
+        <div class="mobile-row">
+          <figure class="zoomable phone"><img src="images/final-mobile.png" alt="The panel on a phone: the image on top, the open Colors card and feature pills below, with the arrows on the left." loading="lazy"></figure>
+          <div>
+            <h3>On phones</h3>
+            <p>Below 760 pixels the panel becomes a single column: the image moves to the top so the phone is seen first, the cards and pills sit underneath, and the arrows and counter stay on the left within reach of a thumb. The open card never grows wider than the screen.</p>
+            <h3>Earlier phases</h3>
+            <p>The Alpha and Beta builds are live too:</p>
+            <p class="links">
+              <a class="btn btn--ghost" href="../alpha/build/" target="_blank" rel="noopener">Alpha: Duolingo</a>
+              <a class="btn btn--ghost" href="../beta/build/" target="_blank" rel="noopener">Beta: Nike</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RESULTS ===== -->
+    <section class="section" id="results">
+      <div class="wrap">
+        <p class="eyebrow">05 &middot; The Results</p>
+        <h2>Every objective met in the build</h2>
+        <p class="lead">Each goal from Context &amp; Challenge was checked against the working build. These are design measurements from browser testing, not results from a study with shoppers.</p>
+
+        <div class="table-wrap">
+          <table class="results">
+            <thead><tr><th>Objective</th><th>Apple&rsquo;s original</th><th>Redesign</th></tr></thead>
+            <tbody>
+              <tr><td>See every feature</td><td>7 clicks</td><td><strong>0 clicks</strong> (autoplay)</td></tr>
+              <tr><td>Know where you are</td><td>No counter</td><td><strong>&ldquo;n of 7&rdquo;</strong> counter + progress bar</td></tr>
+              <tr><td>Close a card</td><td>Not possible</td><td><strong>&times;</strong> on every open card</td></tr>
+              <tr><td>Control the motion</td><td>No motion to control</td><td><strong>Play/Pause</strong>; any click switches to manual</td></tr>
+              <tr><td>Pick up where you left off</td><td>Starts over</td><td><strong>Remembers</strong> feature and color, even after a refresh</td></tr>
+              <tr><td>Desktop and phone</td><td>&mdash;</td><td><strong>Checked</strong> at desktop and 390 px widths</td></tr>
+              <tr><td>Course brief</td><td>&mdash;</td><td><strong>6 objects</strong> (min. 3), well over 5 rules, an endless loop, 3 modes</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>The Final description&rsquo;s content was approved by the instructor, and the build implements it rule for rule. Across the series, five rounds of critique each changed the next phase. Simpler wording, Rules that match the code, Feedback that mirrors Rules, consistent names and controls that don&rsquo;t vanish are all visible in the Final.</p>
+
+        <h3>Lessons learned</h3>
+        <ul class="checklist">
+          <li><strong>Write the rules before the code.</strong> Planning every trigger and rule first meant the build had clear answers ready for edge cases.</li>
+          <li><strong>Record the original before redesigning it.</strong> Frame-by-frame recordings corrected assumptions in both the Nike and Apple phases.</li>
+          <li><strong>Timing is content.</strong> Writing down 0.2, 0.4 and 5 seconds made motion something to discuss and critique, not a matter of feel.</li>
+          <li><strong>Test by doing, not looking.</strong> Three of the Final&rsquo;s bugs only appeared when clicks were scripted in a browser.</li>
+        </ul>
+
+        <h3>What would change next time</h3>
+        <ul class="checklist">
+          <li><strong>Test with real shoppers.</strong> Run short sessions with five people, timing how long it takes to see every feature and noting whether they find the &times; and Pause without help.</li>
+          <li><strong>Sketch on paper first.</strong> Quick sketches before the wireframes would have explored more layouts, sooner.</li>
+          <li><strong>Plan for accessibility from the start.</strong> Pause autoplay when a card is hovered or focused, respect the &ldquo;reduce motion&rdquo; setting, and test with a screen reader.</li>
+          <li><strong>Use real photography.</strong> With permission, real product images would make the concept feel closer to shipping.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>IDM241 Microinteractions &middot; Case study by Joshua Gratton &middot; 2026</p>
+      <p class="small">A student concept, not affiliated with or endorsed by Apple, Nike or Duolingo.</p>
+    </div>
+  </footer>
+
+  <!-- image viewer (click any image to enlarge) -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" type="button" aria-label="Close image">&times;</button>
+    <img alt="">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
