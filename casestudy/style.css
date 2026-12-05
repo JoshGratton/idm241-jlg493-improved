@@ -192,6 +192,21 @@ th { background: var(--ink); color: #FFFFFF; font-weight: 600; }
 tr:last-child td { border-bottom: none; }
 .results td:nth-child(2) { color: var(--gray-text); }
 
+/* project details (description, purpose, timeline, budget, team) */
+.details {
+  margin: 20px 0 0;
+  border-top: 1px solid var(--border);
+}
+.details div {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.details dt { font-weight: 700; }
+.details dd { margin: 0; }
+
 /* ===== Lists ===== */
 .checklist { list-style: none; padding: 0; }
 .checklist li { position: relative; padding-left: 30px; }
@@ -412,5 +427,6 @@ tr:last-child td { border-bottom: none; }
   .phase-grid,
   .thumb-grid { grid-template-columns: 1fr; }
   .stats strong { font-size: 32px; }
+  .details div { grid-template-columns: 1fr; gap: 2px; }
   .lightbox { padding: 16px; }
 }
